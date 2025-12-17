@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahara Business Center</title>
+
+<style>
+:root{
+    --bg:#0f172a;
+    --card:#111827;
+    --text:#e5e7eb;
+    --accent:#f59e0b;
+    --light-bg:#f9fafb;
+    --light-text:#111827;
+}
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+}
+body.light{
+    background:var(--light-bg);
+    color:var(--light-text);
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(2,6,23,.95);
+    z-index:1000;
+}
+nav div{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 15px 10%;
+}
+nav h1{color:var(--accent);}
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+nav ul li a{
+    color:var(--text);
+    text-decoration:none;
+}
+nav ul li a:hover{color:var(--accent);}
+.toggle{
+    cursor:pointer;
+    border:1px solid var(--accent);
+    padding:6px 12px;
+    border-radius:6px;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:url("https://images.unsplash.com/photo-1497366216548-37526070297c") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.hero-box{
+    background:rgba(0,0,0,.6);
+    padding:45px;
+    border-radius:18px;
+    text-align:center;
+    animation:float 4s infinite;
+}
+@keyframes float{
+    50%{transform:translateY(-15px) rotateX(6deg);}
+}
+.hero h2{color:#fff;font-size:42px}
+
+/* SECTIONS */
+section{padding:90px 40px;}
+.title{
+    text-align:center;
+    color:var(--accent);
+    font-size:32px;
+    margin-bottom:40px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+.card{
+    background:var(--card);
+    border-radius:18px;
+    overflow:hidden;
+    transition:.4s;
+    transform-style:preserve-3d;
+}
+body.light .card{background:#fff;}
+.card:hover{
+    transform:scale(1.05) rotateY(8deg);
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card .info{
+    padding:20px;
+}
+
+/* CONTACT */
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+.contact-box p{
+    font-size:18px;
+    margin:10px 0;
+}
+
+/* FOOTER */
+footer{
+    background:#020617;
+    text-align:center;
+    padding:20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav ul{display:none;}
+    .hero h2{font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <h1>SAHARA BC</h1>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#floors">Floors</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="toggle" onclick="toggleMode()">🌙</p>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-box">
+        <h2>Sahara Business Center</h2>
+        <p>Zamonaviy ofislar va qulay biznes muhiti</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="title">Biznes Markaz Haqida</h2>
+<div class="grid">
+    <div class="card"><div class="info">📍 Markaziy joylashuv</div></div>
+    <div class="card"><div class="info">🏢 Zamonaviy bino</div></div>
+    <div class="card"><div class="info">🔐 24/7 Xavfsizlik</div></div>
+</div>
+</section>
+
+<!-- FLOORS -->
+<section id="floors">
+<h2 class="title">Etajlar va Xonalar</h2>
+
+<div class="grid">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36">
+        <div class="info">
+            <h3>1-Etaj</h3>
+            <p>✔ 20–40 m² ofislar</p>
+            <p>✔ Qabulxona va meeting room</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72">
+        <div class="info">
+            <h3>2-Etaj</h3>
+            <p>✔ 30–60 m² ofislar</p>
+            <p>✔ Open-space xonalar</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+        <div class="info">
+            <h3>3-Etaj</h3>
+            <p>✔ Premium ofislar</p>
+            <p>✔ Direktorga mo‘ljallangan xonalar</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2 class="title">Gallery</h2>
+<div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="title">Aloqa</h2>
+<div class="contact-box">
+    <p>📞 Telefon: <b><a href="tel:+998998845983" target="_blank">+998 99 884 59 83</a></b></p>
+    <p>📧 Email: <b><a href="mailto:info@saharabc.uz" target="_blank">info@saharabc.uz</a></b></p>
+    <p>📍 <a href="https://maps.app.goo.gl/WjEpHuzobQkE2A9Z7" target="_blank">Manzil: Toshkent shahri,Yunusobod Tumani, Kichik Xalqa Yo'li 18A</a></p>
+</div>
+</section>
+
+<footer>
+© 2025 Sahara Business Center
+</footer>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
